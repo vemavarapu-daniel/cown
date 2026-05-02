@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Countdown to October 16</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: "Segoe UI", sans-serif;
+      color: #fff;
+    }
+
+    .card {
+      backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 40px 60px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    h1 {
+      font-weight: 300;
+      margin-bottom: 30px;
+      opacity: 0.8;
+      letter-spacing: 2px;
+    }
+
+    .line {
+      font-size: 2.5rem;
+      margin: 10px 0;
+    }
+
+    span {
+      color: #00ffd5;
+      font-weight: bold;
+    }
+
+    /* Heartbeat effect for seconds */
+    .heartbeat {
+      display: inline-block;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.15); }
+      40% { transform: scale(1); }
+      60% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 0.8rem;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Counting down to Oct 16</h1>
+
+    <div class="line">Days: <span id="days">0</span></div>
+    <div class="line">Hours: <span id="hours">0</span></div>
+    <div class="line">Seconds: 
+      <span id="seconds" class="heartbeat">0</span>
+    </div>
+
+    <div class="footer">tick. tick. tick.</div>
+  </div>
+
+  <script>
+    function updateCountdown() {
+      const now = new Date();
+
+      let target = new Date(now.getFullYear(), 9, 16, 0, 0, 0);
+      if (now > target) {
+        target = new Date(now.getFullYear() + 1, 9, 16, 0, 0, 0);
+      }
+
+      const diff = target - now;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const seconds = Math.floor(diff / 1000);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("seconds").textContent = seconds;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
